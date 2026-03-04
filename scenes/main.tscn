@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://df0pg1nxf7vna"]
+
+[ext_resource type="Texture2D" uid="uid://cec4drnxgo76d" path="res://assets/texture_08.png" id="1_0wfyh"]
+[ext_resource type="PackedScene" uid="uid://deqhv4b2tdom7" path="res://scenes/player.tscn" id="1_o5qli"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sugp2"]
+albedo_texture = ExtResource("1_0wfyh")
+uv1_triplanar = true
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_sgp6g"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_o5qli"]
+sky_material = SubResource("ProceduralSkyMaterial_sgp6g")
+
+[sub_resource type="Environment" id="Environment_0wfyh"]
+background_mode = 2
+sky = SubResource("Sky_o5qli")
+tonemap_mode = 2
+
+[node name="World" type="Node3D" unique_id=1720989776]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=511486407]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+use_collision = true
+size = Vector3(40, 0.5, 40)
+material = SubResource("StandardMaterial3D_sugp2")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="." unique_id=1260925668]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.0225763, 1.3976955, -5.44551)
+use_collision = true
+size = Vector3(1, 0.4, 1)
+material = SubResource("StandardMaterial3D_sugp2")
+
+[node name="Env" type="Node3D" parent="." unique_id=2057095197]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 12.660814, 0)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Env" unique_id=500135757]
+environment = SubResource("Environment_0wfyh")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Env" unique_id=2061292214]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+light_color = Color(0.62489814, 0.81520665, 0.9197358, 1)
+light_volumetric_fog_energy = 7.0
+shadow_enabled = true
+
+[node name="Player" parent="." unique_id=1504220832 instance=ExtResource("1_o5qli")]
